@@ -42,30 +42,12 @@
     .hero-links a { color: var(--accent); font-size: .9rem; }
     .hero-links .button { display: inline-block; padding: .52rem .85rem; color: var(--white); background: var(--ink); border-radius: .38rem; font-weight: 700; text-decoration: none; }
     .hero-links .button:hover { background: #363942; }
-    .motif {
-      position: relative; isolation: isolate; overflow: hidden;
-      display: grid; place-items: center; width: 100%; aspect-ratio: 1.32;
-      border: 1px solid var(--line); border-radius: .6rem;
+    .portrait {
+      justify-self: end; width: min(100%, 22rem); aspect-ratio: 1;
+      border: 1px solid var(--line); border-radius: .65rem; overflow: hidden;
       background: var(--panel);
     }
-    .motif::before {
-      position: absolute; inset: 0; z-index: -1; content: "";
-      background-image: linear-gradient(#777d8818 1px, transparent 1px), linear-gradient(90deg, #777d8818 1px, transparent 1px);
-      background-size: 1.5rem 1.5rem; background-position: center;
-      mask-image: radial-gradient(ellipse, #000, #0004);
-    }
-    .plane { position: absolute; width: 44%; aspect-ratio: 1; transform: translate(0, var(--offset)) rotateX(56deg) rotateZ(45deg); border: 1px solid var(--edge); border-radius: 10%; background: var(--fill); }
-    .plane::before { content: ""; position: absolute; inset: 14%; border: 1px solid var(--edge); border-radius: inherit; }
-    .plane::after { content: ""; position: absolute; inset: 33%; background: var(--edge); border-radius: 15%; }
-    .plane:nth-child(1) { --offset: 42%; --edge: #aab0ba; --fill: #e9eaed; }
-    .plane:nth-child(2) { --offset: 20%; --edge: #969eab; --fill: #dee1e7; }
-    .plane:nth-child(3) { --offset: -2%; --edge: #8390a1; --fill: #d5dae3; }
-    .plane:nth-child(4) { --offset: -25%; --edge: #64748a; --fill: #e8ecf2; }
-    .pin { position: absolute; left: var(--x); top: var(--y); width: .23rem; aspect-ratio: 1; background: #8792a1; border-radius: 50%; }
-    .pin:nth-of-type(5) { --x: 19%; --y: 35%; }
-    .pin:nth-of-type(6) { --x: 77%; --y: 25%; }
-    .pin:nth-of-type(7) { --x: 82%; --y: 68%; }
-    .pin:nth-of-type(8) { --x: 27%; --y: 79%; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 80% center; }
     .section { padding-top: clamp(2.7rem, 6vw, 5rem); }
     .section-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: clamp(1.15rem, 3vw, 1.85rem); }
     .section-head::after { content: ""; height: 1px; flex: 1; background: var(--line); }
@@ -121,8 +103,7 @@
       .bar { min-height: 3.6rem; flex-wrap: wrap; padding-block: .55rem; }
       .hero, .grid, .featured, .career { grid-template-columns: 1fr; }
       .hero { gap: 1.5rem; }
-      .motif { aspect-ratio: 2.15; }
-      .plane { width: 29%; }
+      .portrait { justify-self: start; width: min(100%, 16rem); }
       .featured .art { border-left: 0; border-bottom: 1px solid var(--line); grid-row: 1; }
       .book { grid-template-columns: 1fr; }
       .book-visual { padding: 1.35rem; }
@@ -150,10 +131,9 @@
         <p class="hero-copy">I study generative models that predict how visual scenes evolve and create 3D content. At Kunyan AI, I lead the development of generative AI tools for jewelry design and product imagery.</p>
         <div class="hero-links"><a href="#publications" class="button">Selected research</a><a href="https://scholar.google.com/citations?user=5edSvxkAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/liushuchun">GitHub</a></div>
       </div>
-      <div class="motif" aria-hidden="true">
-        <span class="plane"></span><span class="plane"></span><span class="plane"></span><span class="plane"></span>
-        <span class="pin"></span><span class="pin"></span><span class="pin"></span><span class="pin"></span>
-      </div>
+      <figure class="portrait">
+        <img src="home-assets/shuchun-liu-portrait.webp" width="1120" height="840" alt="Portrait of Shuchun Liu at a desk beside a vintage computer">
+      </figure>
     </div>
   </header>
 
