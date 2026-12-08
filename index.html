@@ -98,7 +98,6 @@
     .book { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: var(--white); }
     .career { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); }
     .career-column { min-width: 0; }
-    .career-group + .career-group { margin-top: 2rem; }
     .career h3 { margin: 0; font: normal clamp(1.5rem, 2.4vw, 2rem)/1.15 Georgia, serif; letter-spacing: -.035em; }
     .timeline { margin: .9rem 0 0; padding: 0; list-style: none; }
     .timeline li { padding-block: .92rem; border-top: 1px solid var(--line); }
@@ -106,7 +105,6 @@
     .timeline .date { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
     .timeline p { margin-top: .25rem; }
     .timeline .summary { margin-top: .45rem; color: var(--muted); }
-    .timeline a { font-size: .9rem; }
     .method-figure { align-content: center; }
     .method-figure .pipeline { min-height: 7.25rem; }
     .book + .book { margin-top: 1rem; }
@@ -343,46 +341,23 @@
           </ul>
         </section>
 
-        <div class="career-column">
-          <section class="career-group" aria-labelledby="education-title">
-            <h3 id="education-title">Education</h3>
-            <ul class="timeline">
-              <li>
-                <h4>Fudan University</h4>
-                <p>Professional Doctorate in Artificial Intelligence, in progress</p>
-                <p class="date"><time datetime="2025-09">Sep 2025</time> – Present</p>
-              </li>
-              <li>
-                <h4>East China Normal University</h4>
-                <p>M.S. in Machine Learning</p>
-                <p class="date"><time datetime="2012-09">Sep 2012</time> – <time datetime="2015-06">Jun 2015</time></p>
-              </li>
-              <li>
-                <h4>Shanghai Institute of Technology</h4>
-                <p>B.S. in Computer Science and Technology</p>
-                <p class="date"><time datetime="2008-09">Sep 2008</time> – <time datetime="2012-06">Jun 2012</time></p>
-              </li>
-            </ul>
-          </section>
-          <section class="career-group" aria-labelledby="honors-title">
-            <h3 id="honors-title">Selected honors</h3>
-            <ul class="timeline">
-              <li>
-                <h4>First place, COCO Panoptic Segmentation Challenge</h4>
-                <p>Ele.me AI Lab team · <time datetime="2020">2020</time></p>
-                <p><a href="https://s3-us-west-1.amazonaws.com/presentations.cocodataset.org/ECCV20/slides/1.0_eccv20_cocolvis_workshop_intro.pdf#page=13">Official results</a></p>
-              </li>
-              <li>
-                <h4>National Graduate Scholarship</h4>
-                <p class="date"><time datetime="2012">2012</time></p>
-              </li>
-              <li>
-                <h4>Outstanding Graduate of Shanghai</h4>
-                <p class="date"><time datetime="2012-06">Jun 2012</time></p>
-              </li>
-            </ul>
-          </section>
-        </div>
+        <section class="career-column" aria-labelledby="honors-title">
+          <h3 id="honors-title">Selected honors</h3>
+          <ul class="timeline">
+            <li>
+              <h4>First place, COCO Panoptic Segmentation Challenge</h4>
+              <p>Ele.me AI Lab team · <time datetime="2020">2020</time></p>
+            </li>
+            <li>
+              <h4>National Graduate Scholarship</h4>
+              <p class="date"><time datetime="2012">2012</time></p>
+            </li>
+            <li>
+              <h4>Outstanding Graduate of Shanghai</h4>
+              <p class="date"><time datetime="2012-06">Jun 2012</time></p>
+            </li>
+          </ul>
+        </section>
       </div>
     </section>
 
