@@ -3,70 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101319">
-  <meta name="description" content="Explore action-conditioned rover predictions and InkWorld video examples on Shuchun Liu's research site.">
-  <title>World Model Demos | Shuchun Liu</title>
+  <meta name="theme-color" content="#141618">
+  <meta name="description" content="Watch generated Chinese-painting videos from InkWorld, an AAAI-27 research project.">
+  <title>InkWorld Demos | Shuchun Liu</title>
   <link rel="stylesheet" href="./demo.css">
   <script type="module" src="./demo.js"></script>
 </head>
 <body>
   <header class="shell masthead">
     <a class="brand" href="../">Shuchun Liu</a>
-    <nav aria-label="Page navigation"><a href="#rover">Rover Lab</a><a href="#inkworld">InkWorld</a></nav>
+    <nav aria-label="Research links"><a href="../#inkworld-title">Publications</a><a href="https://inkworlds.github.io/">Project page</a></nav>
   </header>
-  <main class="shell">
-    <h1>World Model Demos</h1>
-    <p class="intro">Change an action and see how the predicted future changes.</p>
-    <section class="demo-section" id="rover" aria-labelledby="rover-title">
-      <div class="section-heading">
-        <div><h2 id="rover-title">Rover Lab</h2><p>Start from one state and compare two action sequences.</p></div>
-      </div>
-      <div class="lab">
-        <div class="stage">
-          <div class="stage-top"><span>Top-down prediction</span><span>6 s horizon</span></div>
-          <canvas id="map" width="1000" height="500" role="img" aria-label="Overhead rover map showing predicted paths for actions A and B. Use the controls and the text readout below."></canvas>
-          <div class="stage-bottom"><span><i class="key a"></i> Path A</span><span><i class="key b"></i> Path B</span><span class="terrain-key"><i class="key terrain"></i> Low grip</span></div>
+
+  <main class="shell" id="inkworld">
+    <header class="intro">
+      <p class="venue">AAAI-27 · 2027</p>
+      <h1>InkWorld</h1>
+      <p class="subtitle">Controllable Chinese-painting video generation</p>
+    </header>
+
+    <section class="gallery" aria-label="InkWorld video gallery">
+      <div class="player">
+        <div class="video-frame">
+          <video id="ink-video" playsinline preload="none" controls src="https://inkworlds.github.io/static/videos/quick/0.mp4" poster="./inkworld-poster.webp" aria-label="InkWorld generated sample"></video>
+          <button type="button" class="play" id="video-play">Play example</button>
         </div>
-        <div class="control-panel">
-          <div class="control-heading">Action settings</div>
-          <label class="branch"><span><i class="key a"></i> Path A</span><select id="action-a"></select></label>
-          <label class="branch"><span><i class="key b"></i> Path B</span><select id="action-b"></select></label>
-          <label class="branch"><span>Start position</span><select id="start"></select></label>
-          <div class="metric"><span>Separation at <output id="metric-time">6.0 s</output></span><strong><output id="distance">–</output></strong></div>
-          <div class="button-row"><button type="button" id="play">Play rollout</button><button type="button" id="reset" class="secondary">Reset</button></div>
-          <label class="scrubber"><span>Timeline</span><input type="range" id="timeline" min="0" max="120" value="120" step="1"></label>
+        <div class="caption"><strong id="current-title">Base model · Example 1</strong><span>Prerecorded model output</span></div>
+        <p id="clip-message" role="status" hidden></p>
+      </div>
+
+      <div class="samples">
+        <h2>Generated samples</h2>
+        <div class="clip-list" role="group" aria-label="Choose an InkWorld sample">
+          <button type="button" data-video="quick/0.mp4" aria-pressed="true">
+            <img src="./inkworld-poster.webp" width="960" height="540" alt="">
+            <span>Base model<small>Example 1</small></span>
+          </button>
+          <button type="button" data-video="quick/4.mp4" aria-pressed="false">
+            <img src="./inkworld-base-2.webp" width="960" height="540" alt="">
+            <span>Base model<small>Example 2</small></span>
+          </button>
+          <button type="button" data-video="slow/0.mp4" aria-pressed="false">
+            <img src="./inkworld-memory.webp" width="960" height="540" alt="">
+            <span>Memory model<small>Third-person view</small></span>
+          </button>
         </div>
       </div>
-      <details class="explain">
-        <summary>How the rover model works</summary>
-        <p>A small one-step dynamics model was fitted on 12,000 synthetic rover transitions. It predicts changes in speed and turning rate plus forward and sideways motion from the rover state, terrain grip, and control inputs. Each prediction feeds into the next step. The same model produces both paths.</p>
-      </details>
-      <noscript><p>This interactive demo requires JavaScript.</p></noscript>
     </section>
 
-    <section class="demo-section" id="inkworld" aria-labelledby="inkworld-title">
-      <div class="section-heading">
-        <div><h2 id="inkworld-title">InkWorld</h2><p>Chinese-painting video generation with motion and camera controls.</p></div>
-        <a class="source" href="https://inkworlds.github.io/">InkWorld project</a>
-      </div>
-      <div class="screening">
-        <div class="player">
-          <video id="ink-video" playsinline preload="none" controls src="https://inkworlds.github.io/static/videos/quick/0.mp4" poster="./inkworld-poster.webp" aria-label="InkWorld generated video"></video>
-          <button type="button" class="video-play" id="video-play">Play example</button>
-        </div>
-        <div class="screening-copy">
-          <h3>Generated examples</h3>
-          <p>Browse prerecorded outputs from the project’s base and memory models.</p>
-          <div class="clip-list" role="group" aria-label="InkWorld examples">
-            <button type="button" data-clip="0" aria-pressed="true">Base model · Example 1</button>
-            <button type="button" data-clip="1" aria-pressed="false">Base model · Example 2</button>
-            <button type="button" data-clip="2" aria-pressed="false">Memory model · Third-person</button>
-          </div>
-          <p id="clip-message" role="status" hidden></p>
-        </div>
-      </div>
-    </section>
-    <footer><a href="../">Shuchun Liu</a><a href="../#publications">Selected publications</a></footer>
+    <p class="paper-note">InkWorld uses layer-aware flow matching to preserve composition while controlling camera motion and motion intensity. <a href="../#inkworld-title">View publication</a>.</p>
+    <footer><a href="../">Back to homepage</a><a href="https://inkworlds.github.io/">Explore the full InkWorld project</a></footer>
   </main>
 </body>
 </html>
