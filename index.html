@@ -3,142 +3,222 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shuchun Liu’s academic homepage, with selected work in machine learning, computer vision, and OCR.">
-  <meta name="theme-color" content="#17342f">
-  <title>Shuchun Liu | Academic Homepage</title>
+  <meta name="theme-color" content="#102522">
+  <meta name="description" content="Shuchun Liu’s research in machine learning, computer vision, and optical character recognition.">
+  <title>Shuchun Liu | Research</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f7f8f5;
-      --ink: #202e29;
-      --muted: #4c5d55;
-      --green: #245e4b;
-      --night: #17342f;
-      --line: #d8e0d7;
-      --serif: Georgia, "Times New Roman", serif;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --paper: #f4f5ef; --white: #fff; --ink: #182522; --muted: #4c6058;
+      --green: #235844; --dark: #102522; --mint: #d5ebcc; --line: #d8dfd5;
+      --gutter: clamp(1.05rem, 4vw, 3rem);
+      font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--paper);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.65; }
-    a { color: var(--green); text-underline-offset: .23em; }
-    a:hover { text-decoration-thickness: .14em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
-    [id] { scroll-margin-top: 1.5rem; }
-    .wrap { width: min(100% - 3rem, 69rem); margin-inline: auto; }
-    .top { background: var(--night); color: #f7faf5; }
-    .bar { min-height: 4.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #ffffff33; }
+    body, h1, h2, h3, p, figure { margin: 0; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    a:hover { text-decoration-thickness: .13em; }
+    img { display: block; max-width: 100%; height: auto; }
+    [id] { scroll-margin-top: 1.4rem; }
+    .shell { width: min(calc(100% - 2 * var(--gutter)), 72rem); margin-inline: auto; }
+    .skip { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .5rem; background: white; transform: translateY(-180%); }
+    .skip:focus { transform: none; }
+    .masthead { color: var(--white); background: var(--dark); }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: .8rem 1.5rem; min-height: 4.4rem; border-bottom: 1px solid #8ba69a44; }
     .bar a { color: inherit; text-decoration: none; }
     .bar a:hover { text-decoration: underline; }
-    .brand { font-weight: 650; }
-    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .9rem; }
-    .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2.5rem; padding-block: clamp(3rem, 7vw, 6.5rem); }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.14; }
-    h1 { font-size: clamp(3.2rem, 8.2vw, 6.15rem); letter-spacing: -.065em; }
-    .hero p { margin-top: 1rem; color: #d0e1d9; font-size: clamp(1rem, 2vw, 1.2rem); }
-    .mark { display: grid; place-items: center; position: relative; width: clamp(7.5rem, 18vw, 13rem); aspect-ratio: 1; border: 1px solid #8bac9b; color: #d9ebdf; font: italic clamp(2.7rem, 7vw, 4.9rem)/1 var(--serif); letter-spacing: -.12em; padding-right: .12em; background: radial-gradient(ellipse at 75% 25%, #345f50, transparent 72%); }
-    .mark::before { content: ""; position: absolute; inset: .55rem; border: 1px solid #8bac9b65; }
-    section { display: grid; grid-template-columns: 14rem 1fr; gap: 1.5rem 2.5rem; padding-block: 2.8rem; border-bottom: 1px solid var(--line); }
-    h2 { font-size: clamp(1.75rem, 3.1vw, 2.35rem); letter-spacing: -.04em; }
-    .intro { max-width: 62ch; }
-    .topics { padding: 0; margin: 1.15rem 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: .55rem; }
-    .topics li { padding: .24rem .68rem; background: #e7eee7; color: #2e5243; border-radius: .25rem; font-size: .875rem; }
-    .works { list-style: none; padding: 0; margin: 0; }
-    .work { display: grid; grid-template-columns: 5rem 1fr; gap: .35rem 1.4rem; }
-    .work + .work { border-top: 1px solid var(--line); padding-top: 1.35rem; margin-top: 1.35rem; }
-    .work time { color: var(--green); font-size: .875rem; font-weight: 650; font-variant-numeric: tabular-nums; padding-top: .15rem; }
-    h3 { font-size: clamp(1.3rem, 2.7vw, 1.64rem); }
-    h3 a { color: inherit; text-decoration-color: #8ea69b; }
-    .meta { margin-top: .45rem; font-size: .92rem; color: var(--muted); }
-    .work p:not(.meta) { margin-top: .42rem; }
-    footer { padding-block: 1.5rem 2rem; color: var(--muted); font-size: .875rem; }
-    .skip { position: absolute; background: white; padding: .5rem .75rem; transform: translateY(-150%); }
-    .skip:focus { transform: translateY(.5rem); }
-    @media (max-width: 720px) {
-      section { grid-template-columns: 1fr; padding-block: 2.15rem; }
+    .brand { font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; gap: .65rem; }
+    .brand-mark { display: grid; place-items: center; width: 2rem; aspect-ratio: 1; border-radius: .55rem; color: var(--dark); background: var(--mint); font-size: .78rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.75rem, 3vw, 1.85rem); font-size: .9rem; }
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: clamp(1rem, 5vw, 4.75rem); padding-block: clamp(2.5rem, 6vw, 5.4rem); }
+    .topics { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .18rem .7rem; color: #bdd7c8; font-size: .89rem; }
+    .topics li + li::before { content: "·"; margin-right: .7rem; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.05; letter-spacing: -.055em; }
+    h1 { font-size: clamp(3.4rem, 7.6vw, 7.15rem); color: #f9fcf3; }
+    .hero-copy { max-width: 47ch; margin-top: 1.2rem; color: #d5e4dd; font-size: clamp(1rem, 1.8vw, 1.15rem); }
+    .hero-links, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.1rem; margin-top: 1.45rem; }
+    .hero-links a { color: var(--mint); font-size: .9rem; }
+    .hero-links .button { display: inline-block; padding: .52rem .85rem; color: var(--dark); background: var(--mint); border-radius: .38rem; font-weight: 700; text-decoration: none; }
+    .hero-links .button:hover { background: #e9f5e3; }
+    .motif {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: grid; place-items: center; width: 100%; aspect-ratio: 1.32;
+      border: 1px solid #607f7166; border-radius: .75rem;
+      background: radial-gradient(ellipse at 55% 58%, #2c4e3c 0%, #17362b 45%, #142b25 100%);
     }
-    @media (max-width: 480px) {
-      .wrap { width: calc(100% - 2rem); }
-      .bar { flex-wrap: wrap; gap: .4rem 1rem; padding-block: .85rem; }
-      nav { gap: .4rem 1rem; }
-      .hero { grid-template-columns: 1fr; gap: 1.25rem; }
-      .mark { grid-row: 1; width: 4.8rem; font-size: 2.05rem; }
-      .work { grid-template-columns: 1fr; }
+    .motif::before {
+      position: absolute; inset: 0; z-index: -1; content: "";
+      background-image: linear-gradient(#a7c9b023 1px, transparent 1px), linear-gradient(90deg, #a7c9b023 1px, transparent 1px);
+      background-size: 1.5rem 1.5rem; background-position: center;
+      mask-image: radial-gradient(ellipse, #000, #0004);
+    }
+    .plane { position: absolute; width: 44%; aspect-ratio: 1; transform: translate(0, var(--offset)) rotateX(56deg) rotateZ(45deg); border: 1px solid var(--edge); box-shadow: 0 0 22px #a0f6b618; border-radius: 10%; background: var(--fill); }
+    .plane::before { content: ""; position: absolute; inset: 14%; border: 1px solid var(--edge); border-radius: inherit; }
+    .plane::after { content: ""; position: absolute; inset: 33%; background: var(--edge); border-radius: 15%; box-shadow: 0 0 25px var(--edge); }
+    .plane:nth-child(1) { --offset: 42%; --edge: #69ab86; --fill: #2e6d555e; }
+    .plane:nth-child(2) { --offset: 20%; --edge: #8cae8c; --fill: #335b4bd9; }
+    .plane:nth-child(3) { --offset: -2%; --edge: #99d9ba; --fill: #3b8069ba; }
+    .plane:nth-child(4) { --offset: -25%; --edge: #d0f6be; --fill: #6a986cc7; }
+    .pin { position: absolute; left: var(--x); top: var(--y); width: .38rem; aspect-ratio: 1; background: #d0f6be; border-radius: 50%; box-shadow: 0 0 11px #b8ecc7; }
+    .pin:nth-of-type(5) { --x: 19%; --y: 35%; }
+    .pin:nth-of-type(6) { --x: 77%; --y: 25%; }
+    .pin:nth-of-type(7) { --x: 82%; --y: 68%; }
+    .pin:nth-of-type(8) { --x: 27%; --y: 79%; }
+    .section { padding-top: clamp(2.7rem, 6vw, 5rem); }
+    .section-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: clamp(1.15rem, 3vw, 1.85rem); }
+    .section-head::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    h2 { font-size: clamp(2.2rem, 5vw, 3.65rem); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card { display: grid; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .8rem; background: var(--white); grid-template-rows: auto 1fr; }
+    .featured { grid-column: 1 / -1; grid-template: auto / 1fr 1.15fr; }
+    .card-copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); }
+    .featured .card-copy { justify-content: center; padding: clamp(1.45rem, 4vw, 3.1rem); }
+    .eyebrow { color: var(--green); font-size: .88rem; font-weight: 700; }
+    h3 { margin: .52rem 0 .65rem; font-size: clamp(1.35rem, 2.65vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+    .featured h3, .book h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4.5vw, 3.65rem); font-weight: 400; }
+    .authors { color: var(--muted); font-size: .91rem; }
+    .abstract { margin-top: .65rem; }
+    .links { margin-top: auto; padding-top: 1rem; font-size: .91rem; font-weight: 650; }
+    .art { background: #eef2ed; border-bottom: 1px solid var(--line); }
+    .featured .art { border: 0; border-left: 1px solid var(--line); }
+    .art figure { display: grid; height: 100%; grid-template-rows: 1fr auto; gap: .65rem; padding: .95rem; }
+    .figure-link { display: grid; place-items: center; background: white; border: 1px solid var(--line); border-radius: .45rem; overflow: hidden; }
+    .figure-link img { width: 100%; object-fit: contain; height: 15rem; padding: .55rem; }
+    .featured .figure-link img { height: clamp(16rem, 32vw, 24rem); padding: .65rem; }
+    figcaption { color: var(--muted); font-size: .83rem; }
+    .pipeline { display: grid; align-content: center; gap: .7rem; min-height: 15rem; background: #fcfdfb; border: 1px solid var(--line); border-radius: .45rem; padding: .7rem; }
+    .pipeline img { width: 100%; max-height: 6.5rem; object-fit: contain; }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; gap: .45rem; padding: 0; margin: 0; }
+    .steps li { display: grid; place-items: center; position: relative; padding: .45rem .2rem; min-height: 3.4rem; border-radius: .35rem; text-align: center; color: #22483b; background: #e3eee5; font-size: .79rem; line-height: 1.25; }
+    .steps li + li::before { content: ""; position: absolute; width: .45rem; height: 1px; background: #799489; left: -.45rem; top: 50%; }
+    .book { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: #eaf0e9; }
+    .book-visual { display: grid; place-items: center; background: #dce8e0; padding: 1.5rem; }
+    .book-visual img { width: clamp(9rem, 20vw, 14.5rem); box-shadow: .45rem .65rem 1.35rem #10252245; }
+    .book .card-copy { justify-content: center; padding: clamp(1.3rem, 4vw, 3rem); }
+    .book .links, .featured .links { margin-top: .2rem; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; border-top: 1px solid var(--line); margin-top: 3.5rem; padding-block: 1.25rem 1.8rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr .58fr; gap: 1.15rem; }
+      .featured { grid-template: auto / 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .bar { min-height: 3.6rem; flex-wrap: wrap; padding-block: .55rem; }
+      .hero, .grid, .featured { grid-template-columns: 1fr; }
+      .hero { gap: 1.5rem; }
+      .motif { aspect-ratio: 2.15; }
+      .plane { width: 29%; }
+      .featured .art { border-left: 0; border-bottom: 1px solid var(--line); grid-row: 1; }
+      .book { grid-template-columns: 1fr; }
+      .book-visual { padding: 1.35rem; }
+    }
+    @media (max-width: 350px) {
+      .steps { grid-template-columns: 1fr 1fr; }
+      .steps li:nth-child(3)::before { display: none; }
     }
   </style>
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
-  <header class="top">
-    <div class="wrap bar">
-      <a class="brand" href="#top">Shuchun Liu</a>
+  <header class="masthead">
+    <div class="shell bar">
+      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">SL</span> Shuchun Liu</a>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#book">Book</a>
+        <a href="#about">About</a><a href="#publications">Publications</a><a href="#book">Book</a>
       </nav>
     </div>
-    <div class="wrap hero">
+    <div class="shell hero" id="about">
       <div>
+        <ul class="topics" aria-label="Research topics"><li>Machine learning</li><li>Computer vision</li><li>OCR</li></ul>
         <h1>Shuchun Liu</h1>
-        <p>Machine learning and computer vision</p>
+        <p class="hero-copy">My work spans model architectures, first-person video understanding, and text recognition in documents and natural scenes.</p>
+        <div class="hero-links"><a href="#publications" class="button">Selected research</a><a href="https://github.com/liushuchun">GitHub</a></div>
       </div>
-      <div class="mark" aria-hidden="true">SL</div>
+      <div class="motif" aria-hidden="true">
+        <span class="plane"></span><span class="plane"></span><span class="plane"></span><span class="plane"></span>
+        <span class="pin"></span><span class="pin"></span><span class="pin"></span><span class="pin"></span>
+      </div>
     </div>
   </header>
-  <main class="wrap">
-    <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <div>
-        <p class="intro">My work spans machine learning and computer vision, from model architectures and egocentric video analysis to optical character recognition in documents and natural scenes.</p>
-        <ul class="topics" aria-label="Research topics">
-          <li>Model architecture</li>
-          <li>Video understanding</li>
-          <li>Optical character recognition</li>
-        </ul>
-      </div>
-    </section>
-    <section id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Selected publications</h2>
-      <ol class="works">
-        <li class="work">
-          <time datetime="2026">2026</time>
-          <article>
-            <h3><a href="https://arxiv.org/abs/2605.23259">Multi-Gate Residuals</a></h3>
-            <p class="meta">arXiv preprint · Zhizhan Zheng, Feiyun Zhang, <strong>Shuchun Liu</strong>, Tian Xia, Xi Liu, Dasheng Hu, Hongquan Zhou</p>
-            <p>A gated residual architecture for stabilizing activation scales in deep networks.</p>
-          </article>
-        </li>
-        <li class="work">
-          <time datetime="2021">2021</time>
-          <article>
-            <h3><a href="https://doi.org/10.1145/3474085.3475336">Ego-Deliver: A Large-Scale Dataset for Egocentric Video Analysis</a></h3>
-            <p class="meta">ACM Multimedia · Haonan Qiu, Pan He, <strong>Shuchun Liu</strong>, Weiyuan Shao, Feiyun Zhang, Jiajun Wang, Liang He, Feng Wang</p>
-            <p>A first-person video dataset for studying everyday activities in food delivery.</p>
-          </article>
-        </li>
-        <li class="work">
-          <time datetime="2019">2019</time>
-          <article>
-            <h3><a href="https://dblp.org/rec/conf/bmvc/LiuZCXHS19">Document Binarization using Recurrent Attention Generative Model</a></h3>
-            <p class="meta">BMVC · <strong>Shuchun Liu</strong>, Feiyun Zhang, Mingxi Chen, Yufei Xie, Pan He, Jie Shao</p>
-            <p>A recurrent attention model for binarizing degraded document images.</p>
-          </article>
-        </li>
-      </ol>
-    </section>
-    <section id="book" aria-labelledby="book-title">
-      <h2 id="book-title">Book</h2>
-      <div class="work">
-        <time datetime="2020">2020</time>
-        <article>
-          <h3><a lang="zh-Hans" href="https://libopac.cug.edu.cn/mspace/searchDetailLocal/m253afdeef4414a54d71485eac740e3e4">深度实践OCR：基于深度学习的文字识别</a></h3>
-          <p class="meta">China Machine Press · In Chinese</p>
-          <p>A practical guide to deep learning for text detection and recognition.</p>
+
+  <main class="shell">
+    <section class="section" id="publications" aria-labelledby="publication-title">
+      <div class="section-head"><h2 id="publication-title">Selected publications</h2></div>
+      <div class="grid">
+        <article class="card featured" aria-labelledby="mgr-title">
+          <div class="card-copy">
+            <p class="eyebrow">arXiv preprint · 2026</p>
+            <h3 id="mgr-title">Multi-Gate Residuals</h3>
+            <p class="authors">Zhizhan Zheng, Feiyun Zhang, <strong>Shuchun Liu</strong>, Tian Xia, Xi Liu, Dasheng Hu, Hongquan Zhou</p>
+            <p class="abstract">A gated residual architecture for stabilizing activation scales in deep networks.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2605.23259">Read paper</a></div>
+          </div>
+          <div class="art">
+            <figure>
+              <a class="figure-link" href="home-assets/multi-gate-residuals.webp" aria-label="View the full Multi-Gate Residuals architecture diagram"><img src="home-assets/multi-gate-residuals.webp" width="1065" height="1012" alt="Layer-by-layer residual network with parallel streams, learned gates and attention pooling"></a>
+              <figcaption>Multi-gate residual architecture. <a href="https://arxiv.org/html/2605.23259v1#S3.F1">Original figure</a>.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="ego-title">
+          <div class="art">
+            <figure>
+              <div class="pipeline">
+                <img src="home-assets/ego-deliver-samples.webp" width="964" height="342" loading="lazy" alt="Sample first-person frames from the Ego-Deliver project">
+                <ol class="steps" aria-label="FS-Net processing stages">
+                  <li>Video fragments</li><li>Dynamic graph</li><li>Fragment classification</li><li>Splicing and scoring</li>
+                </ol>
+              </div>
+              <figcaption>Simplified FS-Net pipeline. Video samples from the <a href="https://egodeliver.github.io/EgoDeliver_Dataset/">project page</a>.</figcaption>
+            </figure>
+          </div>
+          <div class="card-copy">
+            <p class="eyebrow">ACM Multimedia · 2021</p>
+            <h3 id="ego-title">Ego-Deliver: A Large-Scale Dataset for Egocentric Video Analysis</h3>
+            <p class="authors">Haonan Qiu, Pan He, <strong>Shuchun Liu</strong>, Weiyuan Shao, Feiyun Zhang, Jiajun Wang, Liang He, Feng Wang</p>
+            <p class="abstract">First-person delivery footage and an anchor-free method for detecting actions of widely varying lengths.</p>
+            <div class="links"><a href="https://doi.org/10.1145/3474085.3475336">Read paper</a><a href="https://egodeliver.github.io/EgoDeliver_Dataset/">Project and dataset</a></div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="db-title">
+          <div class="art">
+            <figure>
+              <a class="figure-link" href="home-assets/document-binarization.webp" aria-label="View the full document binarization architecture and examples"><img src="home-assets/document-binarization.webp" width="1400" height="959" loading="lazy" alt="Before-and-after document images above the generator and discriminator of the binarization model"></a>
+              <figcaption>Document binarization results and model architecture. <a href="https://panhe.org/publications.html#dbra-list">Figure source</a>.</figcaption>
+            </figure>
+          </div>
+          <div class="card-copy">
+            <p class="eyebrow">British Machine Vision Conference · 2019</p>
+            <h3 id="db-title">Document Binarization using Recurrent Attention Generative Model</h3>
+            <p class="authors"><strong>Shuchun Liu</strong>, Feiyun Zhang, Mingxi Chen, Yufei Xie, Pan He, Jie Shao</p>
+            <p class="abstract">A recurrent attention model for separating text from complex or degraded backgrounds.</p>
+            <div class="links"><a href="https://dblp.org/rec/conf/bmvc/LiuZCXHS19">Publication record</a></div>
+          </div>
         </article>
       </div>
     </section>
+
+    <section class="section" id="book" aria-labelledby="book-title">
+      <div class="section-head"><h2 id="book-title">Book</h2></div>
+      <article class="book" aria-labelledby="ocr-title">
+        <div class="book-visual"><a href="home-assets/ocr-cover.webp" aria-label="View the full book cover"><img src="home-assets/ocr-cover.webp" width="720" height="916" loading="lazy" alt="Blue front cover of 深度实践OCR：基于深度学习的文字识别"></a></div>
+        <div class="card-copy">
+          <p class="eyebrow">China Machine Press · 2020</p>
+          <h3 id="ocr-title" lang="zh-Hans">深度实践OCR</h3>
+          <p lang="zh-Hans">基于深度学习的文字识别</p>
+          <p class="abstract">A practical guide to optical character recognition, from image preprocessing and training data to text detection, recognition, and layout analysis.</p>
+          <div class="links">
+            <a href="https://libopac.cug.edu.cn/mspace/searchDetailLocal/m253afdeef4414a54d71485eac740e3e4">Book details</a>
+            <a href="https://github.com/ocrbook/ocrinaction">Companion code</a>
+            <a href="https://panhe.org/resources/book.png">Cover source</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer><span>© Shuchun Liu</span><a href="/blog.html">Blog archive</a></footer>
   </main>
-  <footer class="wrap">© Shuchun Liu</footer>
 </body>
 </html>
