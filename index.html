@@ -93,7 +93,7 @@
     .pipeline { display: grid; align-content: center; gap: .7rem; min-height: 15rem; background: var(--white); border: 1px solid var(--line); border-radius: .45rem; padding: .7rem; }
     .pipeline img { width: 100%; max-height: 6.5rem; object-fit: contain; }
     .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; gap: .45rem; padding: 0; margin: 0; }
-    .steps li { display: grid; place-items: center; position: relative; padding: .45rem .2rem; min-height: 3.4rem; border-radius: .35rem; text-align: center; color: var(--accent); background: var(--accent-wash); font-size: .79rem; line-height: 1.25; }
+    .steps li { display: grid; place-items: center; position: relative; padding: .45rem .2rem; min-height: 3.4rem; border-radius: .35rem; text-align: center; color: var(--accent); background: var(--accent-wash); font-size: .79rem; line-height: 1.25; overflow-wrap: anywhere; }
     .steps li + li::before { content: ""; position: absolute; width: .45rem; height: 1px; background: #a4adbb; left: -.45rem; top: 50%; }
     .book { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: var(--white); }
     .career { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); }
@@ -129,7 +129,7 @@
       .book { grid-template-columns: 1fr; }
       .book-visual { padding: 1.35rem; }
     }
-    @media (max-width: 350px) {
+    @media (max-width: 440px) {
       .steps { grid-template-columns: 1fr 1fr; }
       .steps li:nth-child(3)::before { display: none; }
     }
