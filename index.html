@@ -36,6 +36,7 @@
     .topics li + li::before { content: "·"; margin-right: .7rem; }
     h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.05; letter-spacing: -.055em; }
     h1 { font-size: clamp(3.4rem, 7.6vw, 7.15rem); color: #f9fcf3; }
+    .affiliation { margin-top: .72rem; color: var(--mint); font-weight: 600; }
     .hero-copy { max-width: 47ch; margin-top: 1.2rem; color: #d5e4dd; font-size: clamp(1rem, 1.8vw, 1.15rem); }
     .hero-links, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.1rem; margin-top: 1.45rem; }
     .hero-links a { color: var(--mint); font-size: .9rem; }
@@ -93,6 +94,7 @@
     .steps li { display: grid; place-items: center; position: relative; padding: .45rem .2rem; min-height: 3.4rem; border-radius: .35rem; text-align: center; color: #22483b; background: #e3eee5; font-size: .79rem; line-height: 1.25; }
     .steps li + li::before { content: ""; position: absolute; width: .45rem; height: 1px; background: #799489; left: -.45rem; top: 50%; }
     .book { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: #eaf0e9; }
+    .book + .book { margin-top: 1rem; }
     .book-visual { display: grid; place-items: center; background: #dce8e0; padding: 1.5rem; }
     .book-visual img { width: clamp(9rem, 20vw, 14.5rem); box-shadow: .45rem .65rem 1.35rem #10252245; }
     .book .card-copy { justify-content: center; padding: clamp(1.3rem, 4vw, 3rem); }
@@ -124,15 +126,16 @@
     <div class="shell bar">
       <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">SL</span> Shuchun Liu</a>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a><a href="#publications">Publications</a><a href="#book">Book</a>
+        <a href="#about">About</a><a href="#publications">Publications</a><a href="#book">Books</a>
       </nav>
     </div>
     <div class="shell hero" id="about">
       <div>
         <ul class="topics" aria-label="Research topics"><li>Machine learning</li><li>Computer vision</li><li>OCR</li></ul>
         <h1>Shuchun Liu</h1>
+        <p class="affiliation">Currently studying at Fudan University</p>
         <p class="hero-copy">My work spans model architectures, first-person video understanding, and text recognition in documents and natural scenes.</p>
-        <div class="hero-links"><a href="#publications" class="button">Selected research</a><a href="https://github.com/liushuchun">GitHub</a></div>
+        <div class="hero-links"><a href="#publications" class="button">Selected research</a><a href="https://scholar.google.com/citations?user=5edSvxkAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/liushuchun">GitHub</a></div>
       </div>
       <div class="motif" aria-hidden="true">
         <span class="plane"></span><span class="plane"></span><span class="plane"></span><span class="plane"></span>
@@ -201,7 +204,7 @@
     </section>
 
     <section class="section" id="book" aria-labelledby="book-title">
-      <div class="section-head"><h2 id="book-title">Book</h2></div>
+      <div class="section-head"><h2 id="book-title">Books</h2></div>
       <article class="book" aria-labelledby="ocr-title">
         <div class="book-visual"><a href="home-assets/ocr-cover.webp" aria-label="View the full book cover"><img src="home-assets/ocr-cover.webp" width="720" height="916" loading="lazy" alt="Blue front cover of 深度实践OCR：基于深度学习的文字识别"></a></div>
         <div class="card-copy">
@@ -213,6 +216,21 @@
             <a href="https://libopac.cug.edu.cn/mspace/searchDetailLocal/m253afdeef4414a54d71485eac740e3e4">Book details</a>
             <a href="https://github.com/ocrbook/ocrinaction">Companion code</a>
             <a href="https://panhe.org/resources/book.png">Cover source</a>
+          </div>
+        </div>
+      </article>
+      <article class="book" aria-labelledby="nlp-title">
+        <div class="book-visual"><a href="home-assets/nlp-book-cover.jpg" aria-label="View the full NLP book cover"><img src="home-assets/nlp-book-cover.jpg" width="370" height="500" loading="lazy" alt="Front cover of Python自然语言处理实战：核心技术与算法"></a></div>
+        <div class="card-copy">
+          <p class="eyebrow">China Machine Press · 2018</p>
+          <h3 id="nlp-title" lang="zh-Hans">Python自然语言处理实战</h3>
+          <p lang="zh-Hans">核心技术与算法</p>
+          <p class="authors" lang="zh-Hans">涂铭、刘祥、<strong>刘树春</strong></p>
+          <p class="abstract">A hands-on guide to Chinese natural language processing, covering word segmentation, named entity recognition, sentiment analysis, and deep learning with Python.</p>
+          <div class="links">
+            <a href="https://aijiaocai.com/textbook/details?textbook_id=694354">Book details</a>
+            <a href="https://github.com/nlpinaction/learning-nlp">Companion code</a>
+            <a href="https://search.megbook.com.tw/mall/detail.jsp?proID=3200049">Cover source</a>
           </div>
         </div>
       </article>
