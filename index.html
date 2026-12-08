@@ -96,6 +96,19 @@
     .steps li { display: grid; place-items: center; position: relative; padding: .45rem .2rem; min-height: 3.4rem; border-radius: .35rem; text-align: center; color: var(--accent); background: var(--accent-wash); font-size: .79rem; line-height: 1.25; }
     .steps li + li::before { content: ""; position: absolute; width: .45rem; height: 1px; background: #a4adbb; left: -.45rem; top: 50%; }
     .book { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: var(--white); }
+    .career { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); }
+    .career-column { min-width: 0; }
+    .career-group + .career-group { margin-top: 2rem; }
+    .career h3 { margin: 0; font: normal clamp(1.5rem, 2.4vw, 2rem)/1.15 Georgia, serif; letter-spacing: -.035em; }
+    .timeline { margin: .9rem 0 0; padding: 0; list-style: none; }
+    .timeline li { padding-block: .92rem; border-top: 1px solid var(--line); }
+    .timeline h4 { margin: 0; font-size: 1rem; line-height: 1.35; }
+    .timeline .date { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .timeline p { margin-top: .25rem; }
+    .timeline .summary { margin-top: .45rem; color: var(--muted); }
+    .timeline a { font-size: .9rem; }
+    .method-figure { align-content: center; }
+    .method-figure .pipeline { min-height: 7.25rem; }
     .book + .book { margin-top: 1rem; }
     .book-visual { display: grid; place-items: center; background: var(--panel); padding: 1.5rem; }
     .book-visual img { width: clamp(9rem, 20vw, 14.5rem); box-shadow: .2rem .4rem 1rem #191a1e22; }
@@ -108,7 +121,7 @@
     }
     @media (max-width: 600px) {
       .bar { min-height: 3.6rem; flex-wrap: wrap; padding-block: .55rem; }
-      .hero, .grid, .featured { grid-template-columns: 1fr; }
+      .hero, .grid, .featured, .career { grid-template-columns: 1fr; }
       .hero { gap: 1.5rem; }
       .motif { aspect-ratio: 2.15; }
       .plane { width: 29%; }
@@ -128,15 +141,15 @@
     <div class="shell bar">
       <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">SL</span> Shuchun Liu</a>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a><a href="#publications">Publications</a><a href="#book">Books</a>
+        <a href="#about">About</a><a href="#publications">Publications</a><a href="#book">Books</a><a href="#background">Background</a>
       </nav>
     </div>
     <div class="shell hero" id="about">
       <div>
         <ul class="topics" aria-label="Research topics"><li>Generative AI</li><li>Video World Models</li><li>3D Generative Models</li></ul>
         <h1>Shuchun Liu</h1>
-        <p class="affiliation">Currently studying at Fudan University</p>
-        <p class="hero-copy">I study generative models for predicting how visual scenes evolve and for creating 3D content.</p>
+        <p class="affiliation">Doctoral student in Artificial Intelligence at Fudan University</p>
+        <p class="hero-copy">I study generative models that predict how visual scenes evolve and create 3D content. At Kunyan AI, I lead the development of generative AI tools for jewelry design and product imagery.</p>
         <div class="hero-links"><a href="#publications" class="button">Selected research</a><a href="https://scholar.google.com/citations?user=5edSvxkAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/liushuchun">GitHub</a></div>
       </div>
       <div class="motif" aria-hidden="true">
@@ -221,6 +234,46 @@
             <div class="links"><a href="https://dblp.org/rec/conf/bmvc/LiuZCXHS19">Publication record</a></div>
           </div>
         </article>
+
+        <article class="card" aria-labelledby="fan-title">
+          <div class="art">
+            <figure class="method-figure">
+              <div class="pipeline">
+                <ol class="steps" aria-label="Focusing Attention Network method">
+                  <li>Question and answer</li><li>Semantic and metadata features</li><li>Focused attention</li><li>Answer ranking</li>
+                </ol>
+              </div>
+              <figcaption>Simplified method overview based on the paper.</figcaption>
+            </figure>
+          </div>
+          <div class="card-copy">
+            <p class="eyebrow">The Web Conference · 2019</p>
+            <h3 id="fan-title">Focusing Attention Network for Answer Ranking</h3>
+            <p class="authors">Yufei Xie, <strong>Shuchun Liu</strong>, Tangren Yao, Yao Peng, Zhao Lu</p>
+            <p class="abstract">Uses semantic and metadata features to focus attention on relevant text in question–answer pairs.</p>
+            <div class="links"><a href="https://doi.org/10.1145/3308558.3313518">Read paper</a></div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="svm-title">
+          <div class="art">
+            <figure class="method-figure">
+              <div class="pipeline">
+                <ol class="steps" aria-label="Robust support vector machine method">
+                  <li>Training samples</li><li>Class distributions</li><li>Reweighted SVM objective</li><li>Classifier</li>
+                </ol>
+              </div>
+              <figcaption>Simplified method overview based on the paper.</figcaption>
+            </figure>
+          </div>
+          <div class="card-copy">
+            <p class="eyebrow">International Conference on Pattern Recognition · 2014</p>
+            <h3 id="svm-title">A Novel Robust Modified Support Vector Machines</h3>
+            <p class="authors"><strong>Shuchun Liu</strong>, Jun Guo, Sizhi Zhong, Yifan Li</p>
+            <p class="abstract">Modifies the SVM objective to balance class separation and the maximum margin.</p>
+            <div class="links"><a href="https://doi.org/10.1109/ICPR.2014.658">Read paper</a></div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -255,6 +308,82 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <section class="section" id="background" aria-labelledby="background-title">
+      <div class="section-head"><h2 id="background-title">Background</h2></div>
+      <div class="career">
+        <section class="career-column" aria-labelledby="experience-title">
+          <h3 id="experience-title">Experience</h3>
+          <ul class="timeline">
+            <li>
+              <h4>Kunyan AI</h4>
+              <p>CEO and Head of Algorithms &amp; Products</p>
+              <p class="date"><time datetime="2024-04">Apr 2024</time> – Present</p>
+              <p class="summary">Lead model development and product design for AI-assisted jewelry workflows, including sketch-to-image generation, fine-grained editing, 3D design, and product imagery.</p>
+            </li>
+            <li>
+              <h4>Bowintec</h4>
+              <p>Algorithm Director and Head of Software &amp; Algorithms</p>
+              <p class="date"><time datetime="2026-01">Jan 2026</time> – <time datetime="2026-07">Jul 2026</time></p>
+              <p class="summary">Led software and algorithm development for industrial robotics, including a box-handling robot prototype and evaluation of vision-language-action and world models.</p>
+            </li>
+            <li>
+              <h4>Alibaba Group</h4>
+              <p>Senior Algorithm Expert</p>
+              <p class="date"><time datetime="2019-04">Apr 2019</time> – <time datetime="2024-03">Mar 2024</time></p>
+              <p class="summary">Worked on computer vision, OCR, and delivery-robot localization. Led projects in recommendation optimization and large language model–based question answering.</p>
+            </li>
+            <li>
+              <h4>Qiniu Cloud</h4>
+              <p>Technical Lead, OCR &amp; NLP</p>
+              <p class="date"><time datetime="2016-03">Mar 2016</time> – <time datetime="2019-03">Mar 2019</time></p>
+              <p class="summary">Helped build the OCR and NLP team and developed document recognition, video analytics, and machine learning platform capabilities.</p>
+            </li>
+          </ul>
+        </section>
+
+        <div class="career-column">
+          <section class="career-group" aria-labelledby="education-title">
+            <h3 id="education-title">Education</h3>
+            <ul class="timeline">
+              <li>
+                <h4>Fudan University</h4>
+                <p>Professional Doctorate in Artificial Intelligence, in progress</p>
+                <p class="date"><time datetime="2025-09">Sep 2025</time> – Present</p>
+              </li>
+              <li>
+                <h4>East China Normal University</h4>
+                <p>M.S. in Machine Learning</p>
+                <p class="date"><time datetime="2012-09">Sep 2012</time> – <time datetime="2015-06">Jun 2015</time></p>
+              </li>
+              <li>
+                <h4>Shanghai Institute of Technology</h4>
+                <p>B.S. in Computer Science and Technology</p>
+                <p class="date"><time datetime="2008-09">Sep 2008</time> – <time datetime="2012-06">Jun 2012</time></p>
+              </li>
+            </ul>
+          </section>
+          <section class="career-group" aria-labelledby="honors-title">
+            <h3 id="honors-title">Selected honors</h3>
+            <ul class="timeline">
+              <li>
+                <h4>First place, COCO Panoptic Segmentation Challenge</h4>
+                <p>Ele.me AI Lab team · <time datetime="2020">2020</time></p>
+                <p><a href="https://s3-us-west-1.amazonaws.com/presentations.cocodataset.org/ECCV20/slides/1.0_eccv20_cocolvis_workshop_intro.pdf#page=13">Official results</a></p>
+              </li>
+              <li>
+                <h4>National Graduate Scholarship</h4>
+                <p class="date"><time datetime="2012">2012</time></p>
+              </li>
+              <li>
+                <h4>Outstanding Graduate of Shanghai</h4>
+                <p class="date"><time datetime="2012-06">Jun 2012</time></p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
     </section>
 
     <footer><span>© Shuchun Liu</span><a href="/blog.html">Blog archive</a></footer>
