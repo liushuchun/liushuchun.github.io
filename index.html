@@ -75,6 +75,9 @@
     .featured { grid-column: 1 / -1; grid-template: auto / 1fr 1.15fr; }
     .card-copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); }
     .featured .card-copy { justify-content: center; padding: clamp(1.45rem, 4vw, 3.1rem); }
+    .inkworld h3 { font-size: clamp(1.72rem, 3.25vw, 2.85rem); }
+    .inkworld .figure-link img { height: auto; }
+    .inkworld .art { background: #eeebe3; }
     .eyebrow { color: var(--green); font-size: .88rem; font-weight: 700; }
     h3 { margin: .52rem 0 .65rem; font-size: clamp(1.35rem, 2.65vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
     .featured h3, .book h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4.5vw, 3.65rem); font-weight: 400; }
@@ -148,6 +151,25 @@
     <section class="section" id="publications" aria-labelledby="publication-title">
       <div class="section-head"><h2 id="publication-title">Selected publications</h2></div>
       <div class="grid">
+        <article class="card featured inkworld" aria-labelledby="inkworld-title">
+          <div class="card-copy">
+            <p class="eyebrow">AAAI-27 · 2027</p>
+            <h3 id="inkworld-title">InkWorld: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation</h3>
+            <p class="authors"><strong>Shuchun Liu</strong>, Fan Shi, Pan He, Tiancheng Yuan, Xuhui Fan, Bin Li</p>
+            <p class="abstract">Layer-aware flow matching for animating Chinese paintings, with controls for camera motion and motion intensity.</p>
+            <div class="links">
+              <a href="https://inkworlds.github.io/">Project and demos</a>
+              <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Y_ABdTgAAAAJ&amp;cstart=20&amp;pagesize=80&amp;citation_for_view=Y_ABdTgAAAAJ:URolC5Kub84C">Google Scholar</a>
+            </div>
+          </div>
+          <div class="art">
+            <figure>
+              <a class="figure-link" href="home-assets/inkworld-overview.webp" aria-label="View the full InkWorld system overview"><img src="home-assets/inkworld-overview.webp" width="1871" height="793" alt="InkWorld inputs, motion controls, and generated Chinese-painting video frames"></a>
+              <figcaption>InkWorld system overview and example outputs. <a href="https://inkworlds.github.io/static/imgs/overview.png">Original figure</a>.</figcaption>
+            </figure>
+          </div>
+        </article>
+
         <article class="card featured" aria-labelledby="mgr-title">
           <div class="card-copy">
             <p class="eyebrow">arXiv preprint · 2026</p>
